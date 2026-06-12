@@ -1,0 +1,29 @@
+# ─────────────────────────────────────────────
+# requirements.txt
+# Install with: pip install -r requirements.txt
+# ─────────────────────────────────────────────
+
+# Web framework
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+
+# Settings / environment
+pydantic==2.7.1
+pydantic-settings==2.3.1
+
+# PostgreSQL
+asyncpg==0.29.0              # async PostgreSQL driver
+sqlalchemy[asyncio]==2.0.30  # ORM + async support
+
+# ChromaDB — vector store
+chromadb==0.5.0
+
+# HTTP client — for Ollama and OpenRouter calls
+httpx==0.27.0
+
+# Utilities
+python-dotenv==1.0.1
+python-ulid==2.2.0           # unique session IDs
+
+# Data ingestion (ingest.py only)
+pandas==2.2.2
