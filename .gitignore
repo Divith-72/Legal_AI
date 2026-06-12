@@ -32,3 +32,5 @@ legalai.db
 .Trashes
 ehthumbs.db
 Thumbs.db
+"chroma_data/*.sqlite3" 
+"chroma_data/" 
