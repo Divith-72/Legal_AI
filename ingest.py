@@ -127,22 +127,29 @@ def load_json(file_path: str, act_name: str) -> pd.DataFrame:
     elif {"case_name", "question", "answer"}.issubset(keys):
         print("   Detected JSON layout: case-law QA (case_name / question / answer)")
         for item in data:
+            q = item.get("question", "")
+            a = item.get("answer", "")
+            combined_text = f"Q: {q}\nA: {a}"
             rows.append({
                 "act":     act_name,
                 "section": item.get("case_name", "Unknown Case"),
-                "title":   item.get("question", ""),
-                "text":    item.get("answer", ""),
+                "title":   q,
+                "text":    combined_text,
             })
 
     # Layout B — plain QA
     elif {"question", "answer"}.issubset(keys):
         print("   Detected JSON layout: plain QA (question / answer)")
         for i, item in enumerate(data):
+            q = item.get("question", "")
+            a = item.get("answer", "")
+            # Combine Q+A into text so ChromaDB can search the full context
+            combined_text = f"Q: {q}\nA: {a}"
             rows.append({
                 "act":     act_name,
                 "section": f"QA_{i+1}",
-                "title":   item.get("question", ""),
-                "text":    item.get("answer", ""),
+                "title":   q,
+                "text":    combined_text,
             })
 
     else:
@@ -196,10 +203,11 @@ def ingest(file_path: str, fmt: str = "csv", act_name: str = "UNKNOWN", clear_fi
     all_metadatas = []
     all_ids = []
 
-    for _, row in df.iterrows():
+    for idx, row in df.iterrows():
         chunks = chunk_text(str(row["text"]))
         for i, chunk in enumerate(chunks):
-            chunk_id = f"{row['act']}_{row['section']}_{i}".replace(" ", "_")
+            # Include 'idx' to ensure uniqueness when multiple QAs have the same section/case_name
+            chunk_id = f"{row['act']}_{row['section']}_{idx}_{i}".replace(" ", "_")
             all_chunks.append(chunk)
             all_metadatas.append({
                 "act":     str(row["act"]),
