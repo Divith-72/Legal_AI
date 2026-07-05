@@ -1,5 +1,7 @@
 # Environments
 .env
+.env.local
+.env.*.local
 .venv/
 venv/
 env/
@@ -10,8 +12,11 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.so
+.pytest_cache/
+.coverage
+htmlcov/
 
-# Databases
+# Databases & Vector Stores
 *.db
 *.sqlite
 *.sqlite3
@@ -23,6 +28,8 @@ legalai.db
 .idea/
 *.swp
 *.swo
+*.sublime-project
+*.sublime-workspace
 
 # OS generated files
 .DS_Store
@@ -32,8 +39,9 @@ legalai.db
 .Trashes
 ehthumbs.db
 Thumbs.db
-"chroma_data/*.sqlite3" 
-"chroma_data/" 
 
-# Data
+# Data & Datasets
 data/*.json
+
+# Logs
+*.log
